@@ -1,0 +1,57 @@
+\documentclass[tikz,border=0pt]{standalone}
+\input{figstyle}
+\begin{document}
+\begin{tikzpicture}[x=1pt,y=1pt]
+\useasboundingbox (0,0) rectangle (395.8,329);
+\tikzset{c/.style={anchor=base,inner sep=0pt},l/.style={anchor=base west,inner sep=0pt},r/.style={anchor=base east,inner sep=0pt}}
+\newcommand{\fld}[5]{\draw[line,fill=#5] (#1,#2) rectangle (#1+#3,#2+15);\node[c] at ({#1+#3/2},#2+4.6) {#4};}
+% ================================================================= (a) from records to one frame
+\begin{scope}[yshift=24pt]
+\draw[line,fill=white] (.3,254) rectangle (108,303.6);
+\foreach \n/\y in {4/291,5/275,6/259}{\node[l] at (5,\y) {\n};}
+\node[l] at (16,291) {send\ \ src=42 dst=17};\node[l] at (16,275) {retry src=28 dst=42};\node[l] at (16,259) {send\ \ src=42 dst=42};
+\draw[->] (108,279)--(134,279);
+\draw[line,fill=enc] (134,279) rectangle (234,295);\node[l] at (140,283.4) {send\ \ src=\_\ dst=\_};
+\draw[line,fill=enc] (134,263) rectangle (234,279);\node[l] at (140,267.4) {retry src=\_\ dst=\_};
+\draw[->] (234,279)--(256,279);
+\draw[line,fill=white] (256,257) rectangle (386,299);
+\node[l] at (261,285.6) {src};\foreach \v/\x in {42/279,28/314,42/349}{\fld{\x}{281}{34}{\v}{enc}}
+\node[l] at (261,264.6) {dst};\foreach \v/\x in {17/279,42/314,42/349}{\fld{\x}{260}{34}{\v}{pale}}
+\draw[->] (290,257)--(290,249)--(34,249)--(34,234);
+\draw[->] (184,295)--(184,302.5)--(391,302.5)--(391,219);
+% automatic choice: thin arrows to all three routes
+\draw[line,fill=enc] (.3,182) rectangle (69,234);
+\node[c] at (34.6,219) {pilot of up to};\node[c] at (34.6,204) {2,048 values};\node[c] at (34.6,189) {picks a route};
+\draw (69,208)--(81,208) (81,226.5)--(81,189.5);
+\foreach \y in {226.5,208,189.5}{\draw[->] (81,\y)--(97,\y);}
+\fld{97}{219}{42}{test list}{pale}\fld{139}{219}{37}{widths}{sent}\fld{176}{219}{30}{order}{sent}\fld{206}{219}{35}{center}{sent}\fld{241}{219}{35}{length}{sent}\fld{276}{219}{37}{replies}{sent}\fld{313}{219}{43}{escapes}{sent}
+\fld{97}{200.5}{42}{event}{white}\fld{139}{200.5}{37}{widths}{sent}\fld{176}{200.5}{30}{base}{sent}\fld{206}{200.5}{35}{length}{sent}\fld{241}{200.5}{37}{replies}{sent}\fld{278}{200.5}{48}{residuals}{sent}
+\fld{97}{182}{42}{ordinary}{white}\fld{139}{182}{37}{widths}{sent}\fld{176}{182}{64}{coded values}{sent}
+\draw (356,226.5)--(362,226.5)--(362,189.5)--(240,189.5) (326,208)--(362,208);
+\draw[->] (362,208)--(372,208);\draw[line,fill=white] (372,197) rectangle (395.5,219);\node[c] at (383.8,204.6) {XZ};
+% demonstrated path: the supplied channel goes to the test list directly
+\draw[->,main,line width=1.7pt] (331,260)--(331,241.5)--(118,241.5)--(118,234);
+\node[c] at (198,166) {(a)};
+\end{scope}
+% ================================================================= (b) one value and its inverse
+\node[l] at (.3,167) {record 5, candidates};\node[c] at (137,167) {encode 42};\node[c] at (262,167) {test histories};\node[c] at (374.2,167) {decode};
+\draw[line,fill=state] (.3,34) rectangle (76,138);\draw[line,line width=.35pt] (.3,105)--(76,105) (.3,67)--(76,67);
+\foreach \n/\v/\y in {Anchor/28/120.7,Layout/42/82.7,Hold/17/44.7}{\node[l] at (6,\y) {\n};\node[r] at (70,\y) {\v};}
+\foreach \y in {110,72,34}{\draw[line,fill=enc] (104,\y) rectangle (170,\y+28);\draw[line,fill=state] (224,\y) rectangle (300,\y+28);\draw[line,fill=enc] (353,\y) rectangle (395.4,\y+28);}
+\draw[->] (76,124)--(104,124);\draw[->] (76,86)--(104,86);
+\node[c] at (137,120.7) {28 = 42? no};\node[c] at (137,82.7) {42 = 42? yes};\node[c] at (137,44.7) {stopped};
+\draw[->] (137,110)--(137,100);\draw[->] (137,72)--(137,62);
+\draw[line,fill=sent] (188,34) rectangle (204,138);\node[rotate=90,inner sep=0pt] at (196,86) {range encoder};
+\draw[line,fill=sent] (318,34) rectangle (334,138);\node[rotate=90,inner sep=0pt] at (326,86) {range decoder};
+\draw[->] (170,124)--(188,124) node[midway,above=1.6pt] {1};\draw[->] (170,86)--(188,86) node[midway,above=1.6pt] {0};
+\draw[->] (334,124)--(353,124) node[midway,above=1.6pt] {1};\draw[->] (334,86)--(353,86) node[midway,above=1.6pt] {0};
+\node[c] at (262,128.4) {Anchor 1 of 4};\node[c] at (262,115.6) {p = .272};\node[c] at (262,90.4) {Layout 1 of 1};\node[c] at (262,77.6) {p = .782};
+\node[c] at (262,52.4) {Hold 1 of 1};\node[c] at (262,39.6) {unchanged};
+\foreach \y in {124,86}{\draw[->] (224,\y)--(204,\y);\draw[->] (300,\y)--(318,\y);}
+\node[c] at (374.2,120.7) {drop 28};\node[c] at (374.2,82.7) {take 42};\node[c] at (374.2,44.7) {stopped};
+\draw[->] (374.2,110)--(374.2,100);\draw[->] (374.2,72)--(374.2,62);
+\draw[->,main,line width=1.7pt] (196,138)--(196,152)--(326,152)--(326,138);\node[fill=white,inner sep=2.5pt] at (262,152) {reply bytes};
+\draw[->] (374.2,34)--(374.2,20)--(38,20)--(38,34);\node[fill=white,inner sep=3pt] at (205,20) {decoded 42 updates the candidates};
+\node[c] at (198,2.6) {(b)};
+\end{tikzpicture}
+\end{document}

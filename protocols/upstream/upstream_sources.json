@@ -1,0 +1,175 @@
+{
+  "lognexus": {
+    "repo": "https://github.com/OpsPAI/LogNexus.git",
+    "commit": "971d8984cbf024d20ab4873b4befd911427aabb9",
+    "files": [
+      {
+        "name": "LogNexus_compress.cpp",
+        "size": 89894,
+        "sha256": "bf69e2ab715e5492becb5a4445fd32cb05c3c675a30dce2df9d3b3edd38b6ffa"
+      },
+      {
+        "name": "LogNexus_decompress.cpp",
+        "size": 48068,
+        "sha256": "c4298407d18c2708f6e59778de5d642d99b52f1b8f8cc0f68e9b2eba5bbb033c"
+      },
+      {
+        "name": "configs/paper_thresholds.csv",
+        "size": 232,
+        "sha256": "08431fd0f6c494595776067e502f004e48d8db334fa78c5e61a8e28921b8e03d"
+      },
+      {
+        "name": "scripts/verify_token_roundtrip.py",
+        "size": 8125,
+        "sha256": "73a98d3894f108b1c512cc46f8ababdca4a402735053764ec64d1082ec8773f4"
+      },
+      {
+        "name": "scripts/run_reduced_evaluation.sh",
+        "size": 6737,
+        "sha256": "6c8dd33a3e80a4b56cb10b1e6fda3ccfb72c5e518e8fe84877fe8847951ec1a0"
+      },
+      {
+        "name": "artifact/CONFIGURATION.md",
+        "size": 1799,
+        "sha256": "a7e640688da76f5c2f11821e69937877d42f600e331f339167c0d41d9f20db83"
+      },
+      {
+        "name": "LICENSE",
+        "size": 11353,
+        "sha256": "5fc49ada915264227951f2852bb481ced05c278537fad281353f649ce91d96ed"
+      }
+    ]
+  },
+  "denum": {
+    "repo": "https://github.com/gaiusyu/Denum.git",
+    "commit": "a3a697564e378643461e27ab92ea44b098424c35",
+    "files": [
+      {
+        "name": "denum_compress.cpp",
+        "size": 28573,
+        "sha256": "b23a6ebff714337f498cf659a3a0569519c1cd9763aabb516c8cfeb63672a2db"
+      },
+      {
+        "name": "README.md",
+        "size": 6133,
+        "sha256": "07637515fe4f3d00c3fb48f6b23cd4e60dff88260869f56833031d178928e95b"
+      },
+      {
+        "name": "LICENSE.txt",
+        "size": 11356,
+        "sha256": "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1"
+      }
+    ]
+  },
+  "loglite": {
+    "repo": "https://github.com/benzhaotang/LogLite.git",
+    "commit": "68f851ef673ac6fa45f26513df08613151624bd2",
+    "files": [
+      {
+        "name": "readme.md",
+        "size": 14555,
+        "sha256": "4656128f49caa366d85e18184bad99852e01f442f2ddc63aa10ee3e040c2c05b"
+      },
+      {
+        "name": "LogLite-B/src/common/constants.h",
+        "size": 1222,
+        "sha256": "3008e5541f2b57ca6870a5ffc2ccb30a95d21f5ca1f18a152356d107e3fb8f8b"
+      },
+      {
+        "name": "LogLite-B/src/common/file.cc",
+        "size": 7275,
+        "sha256": "f6f46cf92016a86958576bb17d62f7957a7af94af46f1106cfe60a10f79b422d"
+      },
+      {
+        "name": "LogLite-B/src/common/file.h",
+        "size": 1125,
+        "sha256": "bc10e9b0dc95cfc77be7ac8718733fa1ca2a54f75cd02b2900951d1c0cb9cb93"
+      },
+      {
+        "name": "LogLite-B/src/common/rle.cc",
+        "size": 2269,
+        "sha256": "ad016e3e32751b0f90fcfc479abc1435a53bd9a18d4c618d999c54a18f179146"
+      },
+      {
+        "name": "LogLite-B/src/common/rle.h",
+        "size": 378,
+        "sha256": "05edd608154e9b0a0f93799e965f80973a77f4be77a3329ccd7ef9edcacf0b81"
+      },
+      {
+        "name": "LogLite-B/src/common/xor_string.cc",
+        "size": 1920,
+        "sha256": "57e08e8f10972d1ada96671167b7001f9f8138dad966175f6de3f24167251a64"
+      },
+      {
+        "name": "LogLite-B/src/common/xor_string.h",
+        "size": 362,
+        "sha256": "9e1b5a5067639974fab6d4f1aecc835a517a4c143ab2ee5ae2b232fddf37c360"
+      },
+      {
+        "name": "LogLite-B/src/compress/stream_compress.cc",
+        "size": 11331,
+        "sha256": "0ad15abc07f4a6b97b53cdc3b608dd25a02a054fe946836770a0df890f87d2b9"
+      },
+      {
+        "name": "LogLite-B/src/compress/stream_compress.h",
+        "size": 889,
+        "sha256": "284c5b5b1c0806a212582e004a335d2432d68716c95038becbd097be4d94bc21"
+      },
+      {
+        "name": "LogLite-B/src/tools/xorc-cli.cc",
+        "size": 10925,
+        "sha256": "b620ce2959a9bcec1e5d1123c1ff753acb2837ff567c32fb34b8b36485f79cee"
+      },
+      {
+        "name": "LogLite-b/src/common/constants.h",
+        "size": 1190,
+        "sha256": "04b1496f7036e54821fef692715ad8d6cabefb18f50359e9b26636825bb994e1"
+      },
+      {
+        "name": "LogLite-b/src/common/file.cc",
+        "size": 7275,
+        "sha256": "39c95d6a3dd3000d55e2c30b187132236b7df4f94b28462d218fcf9c0cd12744"
+      },
+      {
+        "name": "LogLite-b/src/common/file.h",
+        "size": 1125,
+        "sha256": "bc10e9b0dc95cfc77be7ac8718733fa1ca2a54f75cd02b2900951d1c0cb9cb93"
+      },
+      {
+        "name": "LogLite-b/src/common/rle.cc",
+        "size": 2186,
+        "sha256": "9e373c01b5fc0136ea42699dd6bddc562f6163d59fbffae6a76f7d95b39ce365"
+      },
+      {
+        "name": "LogLite-b/src/common/rle.h",
+        "size": 363,
+        "sha256": "726796b42fc30008058d58c663b939d4524ce7a062c0cee8256534ea21073477"
+      },
+      {
+        "name": "LogLite-b/src/common/xor_string.cc",
+        "size": 1920,
+        "sha256": "57e08e8f10972d1ada96671167b7001f9f8138dad966175f6de3f24167251a64"
+      },
+      {
+        "name": "LogLite-b/src/common/xor_string.h",
+        "size": 362,
+        "sha256": "9e1b5a5067639974fab6d4f1aecc835a517a4c143ab2ee5ae2b232fddf37c360"
+      },
+      {
+        "name": "LogLite-b/src/compress/stream_compress.cc",
+        "size": 9629,
+        "sha256": "f92d9ff3f365636bba8350ba4e756e979640ff8af3d5fea666319161c8a5c37a"
+      },
+      {
+        "name": "LogLite-b/src/compress/stream_compress.h",
+        "size": 870,
+        "sha256": "a0db351d007c5628cf0615f029e1fa88a68805181cbd883588c46c071ad63c43"
+      },
+      {
+        "name": "LogLite-b/src/tools/xorc-cli.cc",
+        "size": 9330,
+        "sha256": "cb419fefc2407eb36d1457932ac049de335526cc55c23c534ab8c138478ac089"
+      }
+    ]
+  }
+}

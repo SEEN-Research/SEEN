@@ -1,0 +1,41 @@
+\documentclass[tikz,border=0pt]{standalone}
+\input{figstyle}
+\begin{document}
+\begin{tikzpicture}[x=1pt,y=1pt]
+\useasboundingbox (0,0) rectangle (395.8,264);
+\node[anchor=base,inner sep=0pt] at (226,253.5) {\tikz[baseline=-2.6pt]{\draw plot[only marks,mark=*,mark size=2.2pt,mark options={fill=main,draw=main}] coordinates {(0,0)};}\hspace{3pt}complete files\hspace{10pt}\tikz[baseline=-2.6pt]{\draw plot[only marks,mark=diamond*,mark size=3pt,mark options={fill=white,draw=warm!85!black,line width=.8pt}] coordinates {(0,0)};}\hspace{3pt}paired runs, median\hspace{10pt}\tikz[baseline=-2.6pt]{\draw[warm!85!black,line width=.9pt] (-7pt,0)--(7pt,0);}\hspace{3pt}range over three windows};
+\begin{axis}[at={(66pt,39pt)},anchor=south west,width=90pt,height=208pt,xmin=.65,xmax=1.65,xtick={0.75,1,1.25,1.5},xticklabels={{0.75},{1},{1.25},{1.5}},minor tick num=0,ymin=-.6,ymax=15.6,ytick={15,14,13,12,11,10,9,8,7,6,5,4,3,2,1,0},yticklabels={Thunderbird,Spark,Hadoop,Mac,Android,HealthApp,Windows,Linux,Apache,Proxifier,HPC,HDFS,BGL,Zookeeper,OpenSSH,OpenStack},xlabel={Relative compression ratio},xlabel style={yshift=-1pt}]
+\draw[line,densely dashed] (axis cs:1,-.6)--(axis cs:1,15.6);
+\draw[warm!85!black,line width=.9pt] (axis cs:1.45912,14.83) -- (axis cs:1.56008,14.83);
+\draw[warm!85!black,line width=.9pt] (axis cs:1.12484,13.83) -- (axis cs:1.49312,13.83);
+\draw[warm!85!black,line width=.9pt] (axis cs:0.973635,8.83) -- (axis cs:1.12579,8.83);
+\draw[warm!85!black,line width=.9pt] (axis cs:1.04196,3.83) -- (axis cs:1.06474,3.83);
+\draw[warm!85!black,line width=.9pt] (axis cs:0.920415,2.83) -- (axis cs:1.16605,2.83);
+\addplot[only marks,mark=diamond*,mark size=3pt,mark options={fill=white,draw=warm!85!black,line width=.8pt}] coordinates {(1.54965,14.83) (1.46993,13.83) (1.27987,12.83) (1.27714,11.83) (1.24209,10.83) (1.22953,9.83) (1.01609,8.83) (1.1402,7.83) (1.12929,6.83) (1.08552,5.83) (1.07988,4.83) (1.04201,3.83) (1.13937,2.83) (0.950411,1.83) (0.944792,0.83) (0.734614,-0.17)};
+\addplot[only marks,mark=*,mark size=2.2pt,mark options={fill=main,draw=main}] coordinates {(1.45021,15.17) (1.43088,14.17) (1.27987,13.17) (1.27714,12.17) (1.24209,11.17) (1.22953,10.17) (1.14928,9.17) (1.1402,8.17) (1.12929,7.17) (1.08552,6.17) (1.07988,5.17) (1.04553,4.17) (1.02974,3.17) (0.950411,2.17) (0.944792,1.17) (0.734614,0.17)};
+\end{axis}
+\node[anchor=base,inner sep=0pt] at (111.0,3) {(a)};
+\begin{axis}[at={(181pt,39pt)},anchor=south west,width=90pt,height=208pt,xmode=log,xmin=.85,xmax=9,minor xtick={},xtick={1,2,4,8},xticklabels={{1},{2},{4},{8}},minor tick num=0,ymin=-.6,ymax=15.6,ytick={15,14,13,12,11,10,9,8,7,6,5,4,3,2,1,0},yticklabels={},xlabel={Relative encoding speed},xlabel style={yshift=-1pt}]
+\draw[line,densely dashed] (axis cs:1,-.6)--(axis cs:1,15.6);
+\draw[warm!85!black,line width=.9pt] (axis cs:3.73202,14.83) -- (axis cs:4.63907,14.83);
+\draw[warm!85!black,line width=.9pt] (axis cs:4.08947,13.83) -- (axis cs:5.95258,13.83);
+\draw[warm!85!black,line width=.9pt] (axis cs:3.79118,8.83) -- (axis cs:4.48764,8.83);
+\draw[warm!85!black,line width=.9pt] (axis cs:4.50843,3.83) -- (axis cs:4.93643,3.83);
+\draw[warm!85!black,line width=.9pt] (axis cs:2.59955,2.83) -- (axis cs:4.13635,2.83);
+\addplot[only marks,mark=diamond*,mark size=3pt,mark options={fill=white,draw=warm!85!black,line width=.8pt}] coordinates {(4.20301,14.83) (4.57885,13.83) (3.15458,12.83) (3.45243,11.83) (4.03196,10.83) (4.39531,9.83) (4.31043,8.83) (3.04889,7.83) (4.45504,6.83) (2.09588,5.83) (6.97911,4.83) (4.52989,3.83) (3.74337,2.83) (2.45814,1.83) (4.05511,0.83) (1.27896,-0.17)};
+\addplot[only marks,mark=*,mark size=2.2pt,mark options={fill=main,draw=main}] coordinates {(4.97853,15.17) (3.66109,14.17) (2.348,13.17) (2.87267,12.17) (2.51195,11.17) (3.12809,10.17) (4.49087,9.17) (2.56308,8.17) (3.39978,7.17) (1.74989,6.17) (4.26948,5.17) (4.08585,4.17) (2.23773,3.17) (2.07258,2.17) (3.1294,1.17) (1.0089,0.17)};
+\end{axis}
+\node[anchor=base,inner sep=0pt] at (226.0,3) {(b)};
+\begin{axis}[at={(296pt,39pt)},anchor=south west,width=90pt,height=208pt,xmode=log,xmin=.85,xmax=80,minor xtick={},xtick={1,4,16,64},xticklabels={{1},{4},{16},{64}},minor tick num=0,ymin=-.6,ymax=15.6,ytick={15,14,13,12,11,10,9,8,7,6,5,4,3,2,1,0},yticklabels={},xlabel={Relative decoding speed},xlabel style={yshift=-1pt}]
+\draw[line,densely dashed] (axis cs:1,-.6)--(axis cs:1,15.6);
+\draw[warm!85!black,line width=.9pt] (axis cs:11.999,14.83) -- (axis cs:24.8798,14.83);
+\draw[warm!85!black,line width=.9pt] (axis cs:26.1871,13.83) -- (axis cs:58.1359,13.83);
+\draw[warm!85!black,line width=.9pt] (axis cs:13.2345,8.83) -- (axis cs:17.3328,8.83);
+\draw[warm!85!black,line width=.9pt] (axis cs:24.9256,3.83) -- (axis cs:36.5936,3.83);
+\draw[warm!85!black,line width=.9pt] (axis cs:17.4852,2.83) -- (axis cs:30.1145,2.83);
+\addplot[only marks,mark=diamond*,mark size=3pt,mark options={fill=white,draw=warm!85!black,line width=.8pt}] coordinates {(17.2556,14.83) (40.3584,13.83) (22.9287,12.83) (17.0497,11.83) (37.7632,10.83) (22.3337,9.83) (13.6294,8.83) (13.5311,7.83) (10.7924,6.83) (21.8537,5.83) (51.5171,4.83) (25.367,3.83) (23.838,2.83) (11.1302,1.83) (10.3591,0.83) (7.14099,-0.17)};
+\addplot[only marks,mark=*,mark size=2.2pt,mark options={fill=main,draw=main}] coordinates {(24.976,15.17) (35.2345,14.17) (18.4955,13.17) (14.4673,12.17) (21.6667,11.17) (15.8399,10.17) (32.3981,9.17) (11.867,8.17) (9.4684,7.17) (21.5157,6.17) (37.3242,5.17) (27.5917,4.17) (26.7586,3.17) (8.8046,2.17) (9.54161,1.17) (6.40624,0.17)};
+\end{axis}
+\node[anchor=base,inner sep=0pt] at (341.0,3) {(c)};
+\end{tikzpicture}
+\end{document}

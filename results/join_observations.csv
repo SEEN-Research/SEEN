@@ -1,0 +1,3 @@
+role,first,id,status,dataset,mode,input,restored,archive,chunks,lines,cr,cs,ds,token_match,byte_match,encode_rss_kib,decode_rss_kib,encode_ext_s,decode_ext_s,encode_usr_s,decode_usr_s,encode_sys_s,decode_sys_s
+Assembly,LN,0,OK,Hadoop,LN,48595595,47982074,602520,4,394308,80.6539119033393,21.707839435683045,6.865754367829984,True,False,236372,79980,2.134914024,6.664857082,4.44,14.13,1.06,0.6
+Assembly,LN,0,OK,Hadoop,pulse,48595595,48595595,470920,4,394308,103.19288838868597,66.21977919363921,139.71086347661875,True,True,131760,79600,0.699856922,0.33171630100000005,1.34,0.35,0.35,0.44

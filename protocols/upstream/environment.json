@@ -1,0 +1,30 @@
+{
+  "g++": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+  "xz": "xz (XZ Utils) 5.4.5",
+  "tar": "tar (GNU tar) 1.35",
+  "zstd": "*** Zstandard CLI (64-bit) v1.5.5, by Yann Collet ***",
+  "python": "3.11.11",
+  "backend": "zstd=1.5.5 xz=5.4.5 zlib=1.3 lz4frame=100 header=29",
+  "cpu": "AMD EPYC 7K62 48-Core Processor",
+  "ram_kib": 131790048,
+  "flags": "-std=c++20 -O3 -DNDEBUG -pthread",
+  "os": "Ubuntu 24.04.2 LTS",
+  "linked": {
+    "LogNexus_compress": [
+      "libpcre2-8.so.0"
+    ],
+    "LogNexus_decompress": [
+      "libarchive.so.13",
+      "liblzma.so.5",
+      "libzstd.so.1",
+      "liblz4.so.1",
+      "libz.so.1"
+    ],
+    "general02": [
+      "libzstd.so.1",
+      "liblzma.so.5",
+      "liblz4.so.1",
+      "libz.so.1"
+    ]
+  }
+}

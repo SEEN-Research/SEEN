@@ -1,0 +1,89 @@
+claim,reported text
+panel,"65,533,532,996 bytes, 378,774,984 records, and 3,797 blocks"
+members,"978, 3, and 3,852 files"
+archives,"443,894,100 bytes and LogNexus in 594,938,452, a reduction of 25.39%"
+abstract archive,"443.9 MB, 25.4% less than LogNexus"
+sources,higher compression ratio on 13 sources
+abstract pairs,"In 26 paired runs, its geometric mean speed over the 16 sources is 3.6 times that of LogNexus for encoding and 18.9 times for decoding"
+abstract replies,"by 5.6%, 10.2%, and 13.6%, and the final archives by 0.22%, 0.39%, and 0.57%"
+abstract list,saves 3.8% of the archive
+mean ratio,"geometric mean ratio of 1.123 (Table ), and its mean rises from 88.18 to 100.48"
+thunderbird,"124.5 of the 151.0 MB saved, and the reduction over the other 15 sources is 13.70%"
+corpus ratio,the ratio is 147.63 against 110.15
+hadoop join,gives 103.19 against 80.65
+losses,"OpenSSH (ratio 0.945 of LogNexus), Zookeeper (0.950), and OpenStack (0.735)"
+loss bytes,"add up to 1.00 MB, of which OpenStack accounts for 0.96 MB"
+losses without events,"0.899, 0.924, and 0.707"
+direct xz,"direct XZ by 13.8%, against at least 38.2%"
+leave one,between 1.104 and 1.155 when any one source
+leave group,between 1.097 and 1.171 when any of six groups
+p values,p=0.021 within SEEN and an adjusted p=0.128
+tokens,"5,712,110,243 tokens"
+restored,"The 16 outputs together hold 63.08 GB, against 65.53 GB of input"
+lines kept,"378,738,543 nonblank records, 57.1% return with identical bytes and 19.6%"
+pairs,The geometric mean ratio over the 16 sources is 3.57 for encoding and 18.86 for decoding
+pairs of five,over the five larger sources alone it is 4.26 and 22.48
+pair range,Single pairs range from 1.28 to 6.98 for encoding and from 7.14 to 58.14 for decoding
+order decode,21.6 when LogNexus runs first and 19.3 when SEEN runs first
+order encode,"the two groups give 4.31 and 3.28, over different sources"
+run order,"LogNexus runs first in 6 of 11 and in 8 of 15 pairs, 14 in total, and SEEN in the other 12"
+complete speed,"Complete files give 2.83 and 17.71, or 2.49 and 14.12 times over the 11 sources"
+cpu,"similar ratios, 2.86 and 17.53"
+repeat spread,"median factor of 1.12 for SEEN and 1.05 for LogNexus, and the decoding speed by 1.21 and 1.04"
+memory,"625 MiB for SEEN and 631 MiB for LogNexus, and that of the decoder is 365 and 309 MiB"
+cells,in 45 of 48 cells
+joint cells,the published value in 44.
+openstack speed,13.81 MiB/s against 13.69 in the replay and 20.10 in print
+openstack pair,gives a ratio of 1.28
+pair storage,"in 21 of the 26 pairs. The other five are OpenSSH, OpenStack, Zookeeper, and the last window of BGL (0.920) and of Windows (0.974)"
+replay ratio,within 0.64% on every source
+replay speed,encodes at 0.57 to 0.89 and decodes at 0.21 to 1.05 times
+answer 1,the geometric mean speed ratio over the sources is 3.6 for encoding and 18.9 for decoding
+zstd,"needs 1,478.67 MB, and SEEN stores 70.0% less"
+parallel,encodes 1.45 times as fast as the four-core replay
+denum,stores 37.2% less than the local Denum encoder and has the higher ratio on 15 sources
+published tokens,"on 6, 1, and 0 sources"
+exceptions,"The exceptions are OpenStack for Logzip, LogShrink, and Denum, and HDFS for LogShrink"
+loglite,"needs 7.57 MB and SEEN 3.84 MB, which is less on every block, by 2.9% to 77.3%. LogLite restores the tokens of all 16 blocks and the bytes of 15"
+census,"382,455,726 of the 1,738,362,468 numeric values, or 22.0%"
+possible,"2,294,734,356 possible tests"
+classes,"Only 31.6% of the tests are exposed. Another 55.9% follow an acceptance, 9.0% are aliases, and 3.5% are absent"
+replies,"1.90 replies per value, and 72.4% of the values"
+key,Key supplies 61.5% of the acceptances and Layout 24.4%
+accept rates,"Key accepts in 71.3% of the cases, of Layout in 40.5%, and of Hold in 29.1%"
+read shares,"51.6%, and Windows and Zookeeper the smallest, 19.8%"
+windows,"76.3% of its possible tests, and aliases reach 22.5% on Linux"
+rule ranges,"saves 0.06% to 0.99% of the archive of a source, and correct counting 0.09% to 2.12%"
+openssh,correct counting saves 33.0% of the replies
+order best,up to 32.9% of the replies on Zookeeper
+stream size,"15.97 MB before XZ, or 0.176 bits per exposed test"
+alias bits,"adds 0.037 bits to the range-coded replies, against an average of 0.176 bits"
+rule alias,the exposure rule saves 5.64%
+rule count,correct counting saves 10.17%
+rule order,The fitted order saves 13.56% of the replies
+rule archive,"the three rules save 0.22%, 0.39%, and 0.57%"
+no events,"needs 112.6 MB less than LogNexus, which is 74.6% of the 151.0 MB difference"
+event coding,"saves a further 38.4 MB, or 7.97% of that control, and shrinks 15 sources, by up to 10.07% on Hadoop"
+bgl,BGL grows by 0.23%
+list,"saves 17.8 MB, or 3.85%, with up to 7.61% on Windows and losses of 0.82% on Linux and 0.07% on Apache"
+order,"saves 2.3 MB, or 0.52%, with a range over sources from -0.81% on Apache to 1.11% on Windows"
+order p,(p=0.077)
+event cost,1.42 and 2.16 times as fast
+campaign,decoded 1.55 times as fast in the later campaign
+within campaign,factor of 1.40 over the fixed-order control and encoding speed by 1.04
+contexts,single counter costs 2.61%
+candidates,Lag 2 costs 1.93%
+variants,"costs 1.21%, storing layout ranks as bytes 0.30%, and dropping the contexts from earlier channels 0.13%"
+subset,"0.17% larger in total than the complete list, which gains on 7 blocks and loses on 8"
+answer 2,saves 0.52% when routes are refitted and 0.57% when they are fixed
+sim mixed,saves 22.1% to 25.7%
+sim single,at most 0.8%
+sim alias,"saves 27.2% with one layout and 18.7% with 256, and it costs 10.7% with 16"
+sim order,between -1.2% and 0.6%
+liberty,"564,229 bytes and LogNexus 1,075,240, a reduction of 47.5%"
+liberty four,"(0, 3, 14, and 15) hold 80.9%"
+liberty leave one,"between 46.7% and 49.3% when any one window is omitted, is 53.2% without the four largest"
+liberty range,ranges from 38.9% to 77.0% within windows
+liberty events,"saves 9.36% over its control, with 13 windows smaller"
+liberty rules,"0.18%, 0.30%, and 0.33%"
+answer 3,"stores 47.5% less than LogNexus, and each rule saves 0.18% to 0.33%"

@@ -1,0 +1,58 @@
+% full
+Android & 183 & 32.41 & \textbf{40.26} & 19.71 & \textbf{49.50} & 8.35 & \textbf{180.99} & 0.0 \\
+Apache & 5 & 65.36 & \textbf{73.81} & 9.40 & \textbf{31.94} & 8.67 & \textbf{82.13} & 43.9 \\
+BGL & 709 & 47.57 & \textbf{48.99} & 21.56 & \textbf{48.24} & 7.55 & \textbf{202.15} & 100.0 \\
+Hadoop & 46 & 80.62 & \textbf{103.18} & 29.39 & \textbf{69.01} & 9.43 & \textbf{174.47} & 0.0 \\
+HDFS & 1,505 & 25.90 & \textbf{27.08} & 18.66 & \textbf{76.26} & 7.27 & \textbf{200.60} & 0.0 \\
+HealthApp & 22 & 49.44 & \textbf{60.78} & 14.34 & \textbf{44.85} & 6.67 & \textbf{105.68} & 0.0 \\
+HPC & 32 & 45.99 & \textbf{49.67} & 17.55 & \textbf{74.92} & 4.02 & \textbf{150.03} & 0.0 \\
+Linux & 2 & 38.24 & \textbf{43.60} & 7.12 & \textbf{18.25} & 4.35 & \textbf{51.64} & 0.0 \\
+Mac & 16 & 43.71 & \textbf{55.82} & 7.80 & \textbf{22.40} & 4.63 & \textbf{66.95} & 0.0 \\
+OpenSSH & 70 & \textbf{110.95} & 104.82$^{\ast}$ & 36.26 & \textbf{113.48} & 22.71 & \textbf{216.73} & 0.0 \\
+OpenStack & 59 & \textbf{23.12} & 16.98$^{\ast}$ & 13.69 & \textbf{13.81}$^{\ast}$ & 9.62 & \textbf{61.62} & 21.9 \\
+Proxifier & 2 & 30.07 & \textbf{32.64} & 7.76 & \textbf{13.58} & 2.53 & \textbf{54.44} & 0.0 \\
+Spark & 2,805 & 54.71 & \textbf{78.28} & 25.46 & \textbf{93.21} & 5.41 & \textbf{190.72} & 0.0 \\
+Thunderbird & 30,316 & 79.29 & \textbf{114.98} & 20.75 & \textbf{103.33} & 9.87 & \textbf{246.63} & 32.9 \\
+Windows & 26,715 & 539.06 & \textbf{619.53} & 41.55 & \textbf{186.61} & 16.01 & \textbf{518.84} & 0.0 \\
+Zookeeper & 10 & \textbf{144.38} & 137.22$^{\ast}$ & 13.40 & \textbf{27.78} & 8.69 & \textbf{76.54} & 0.0 \\
+\midrule
+Mean &  & 88.18 & 100.48 & 19.02 & 61.70 & 8.49 & 161.26 &  \\
+% effects
+Compression ratio & 13/3 & 1.123 & [1.033, 1.213] & 0.73--1.45 & 0.0213 & 0.0213 & 0.1276 \\
+Encoding speed & 16/0 & 2.830 & [2.315, 3.391] & 1.01--4.98 & $<$0.0001 & $<$0.0001 & 0.0005 \\
+Decoding speed & 16/0 & 17.713 & [13.651, 22.797] & 6.41--37.32 & $<$0.0001 & $<$0.0001 & 0.0005 \\
+% systems
+\multicolumn{9}{@{}l}{Measured on our host}\\
+SEEN & 38 & 16 & 16 & 443.89 & 100.48 & 61.70 & 161.26 & -- \\
+LogNexus~\cite{lognexus} & 38 & 1 & 16 & 594.94 & 88.18 & 19.02 & 8.49 & 13/16 \\
+LogNexus, 16 cores & 16 & 1 & 16 & 595.08 & 88.10 & 27.62 & 8.70 & 13/16 \\
+Denum~\cite{denum}, encoder & 16 & -- & -- & 706.40 & 80.65 & -- & -- & 15/16 \\
+Zstandard, level 19 & 38 & 16 & 16 & 1,478.67 & 38.75 & 5.44 & 1,113.92 & 16/16 \\
+XZ, preset 6 & 38 & 16 & 16 & 1,528.06 & 34.99 & 12.85 & 387.86 & 16/16 \\
+Zstandard, level 3 & 38 & 16 & 16 & 2,309.44 & 23.19 & 701.43 & 1,145.36 & 16/16 \\
+gzip, level 6 & 38 & 16 & 16 & 4,125.72 & 14.00 & 201.82 & 832.94 & 16/16 \\
+LZ4 & 38 & 16 & 16 & 6,632.43 & 8.14 & 958.71 & 1,137.66 & 16/16 \\
+\midrule
+\multicolumn{9}{@{}l}{Published measurements}\\
+Logzip~\cite{logzip} & -- & -- & -- & -- & 46.64 & -- & -- & 14/15 \\
+LogReducer~\cite{logreducer} & -- & -- & 6 & -- & 61.07 & -- & -- & 16/16 \\
+LogShrink~\cite{logshrink} & -- & -- & 1 & -- & 74.09 & -- & -- & 14/16 \\
+Denum~\cite{denum} & -- & -- & 0 & -- & 80.57 & -- & -- & 15/16 \\
+LogNexus~\cite{lognexus} & -- & -- & 16 & -- & 88.20 & 26.92 & 16.40 & 13/16 \\
+% controls
+SEEN & 443.89 & -- & -- & -- & -- & 45 & 44 & 61.7 & 161.3 \\
+\midrule
+Fixed order & 446.23 & 0.52 & 12/4 & 1.003 & 0.0768 & 45 & 44 & 84.9 & 264.0 \\
+No test list & 461.65 & 3.85 & 14/2 & 1.021 & 0.0084 & 45 & 44 & 66.2 & 196.4 \\
+No event coding & 482.32 & 7.97 & 15/1 & 1.051 & 0.0016 & 44 & 43 & 88.5 & 369.6 \\
+Direct XZ & 1,597.74 & 72.22 & 16/0 & 2.743 & -- & 19 & 16 & 16.0 & 308.0 \\
+% rules
+\multicolumn{6}{@{}l}{Loghub, W/T/L over 16 sources}\\
+Test aliases again & 954,408 & 5.64 & 991,252 & 0.223 & 16/0/0 \\
+Count every skip as a failure & 1,808,758 & 10.17 & 1,735,328 & 0.389 & 16/0/0 \\
+Use the fixed order & 2,505,848 & 13.56 & 2,554,012 & 0.572 & 12/0/4 \\
+\midrule
+\multicolumn{6}{@{}l}{Liberty, W/T/L over 16 windows of one machine}\\
+Test aliases again & 1,091 & 5.93 & 1,020 & 0.180 & 11/5/0 \\
+Count every skip as a failure & 1,905 & 9.92 & 1,692 & 0.299 & 10/6/0 \\
+Use the fixed order & 1,975 & 10.25 & 1,876 & 0.331 & 12/4/0 \\

@@ -1,0 +1,165 @@
+{
+  "id": 8196385,
+  "metadata": {
+    "title": "Loghub: A Large Collection of System Log Datasets for AI-driven Log Analytics",
+    "publication_date": "2023-07-31",
+    "license": {
+      "id": "cc-by-4.0"
+    },
+    "doi": "10.5281/zenodo.8196385"
+  },
+  "files": [
+    {
+      "key": "Android_v1.zip",
+      "size": 24858007,
+      "checksum": "md5:3b35b3cc00d577a510cf9f416d59b3b3",
+      "links": {
+        "self": "https://zenodo.org/api/records/8196385/files/Android_v1.zip/content"
+      }
+    },
+    {
+      "key": "Android_v2.zip",
+      "size": 444986139,
+      "checksum": "md5:3195bb72252e98b031c5b9b62320e993",
+      "links": {
+        "self": "https://zenodo.org/api/records/8196385/files/Android_v2.zip/content"
+      }
+    },
+    {
+      "key": "Zookeeper.tar.gz",
+      "size": 459911,
+      "checksum": "md5:11458b4f9fa0911c238f5c1189d4f2d4",
+      "links": {
+        "self": "https://zenodo.org/api/records/8196385/files/Zookeeper.tar.gz/content"
+      }
+    },
+    {
+      "key": "Windows.tar.gz",
+      "size": 1670098945,
+      "checksum": "md5:8b994d947d30617d51e2a565152ae90f",
+      "links": {
+        "self": "https://zenodo.org/api/records/8196385/files/Windows.tar.gz/content"
+      }
+    },
+    {
+      "key": "Thunderbird.tar.gz",
+      "size": 2016100298,
+      "checksum": "md5:0891b048df2919dc78c99c4428686b44",
+      "links": {
+        "self": "https://zenodo.org/api/records/8196385/files/Thunderbird.tar.gz/content"
+      }
+    },
+    {
+      "key": "SSH.tar.gz",
+      "size": 4596666,
+      "checksum": "md5:a44e40b4348697dabf2bba56885e0a38",
+      "links": {
+        "self": "https://zenodo.org/api/records/8196385/files/SSH.tar.gz/content"
+      }
+    },
+    {
+      "key": "Spark.tar.gz",
+      "size": 183474743,
+      "checksum": "md5:31ddaff179f6c1ae5203770138156b17",
+      "links": {
+        "self": "https://zenodo.org/api/records/8196385/files/Spark.tar.gz/content"
+      }
+    },
+    {
+      "key": "Proxifier.tar.gz",
+      "size": 172346,
+      "checksum": "md5:2612fce12cc3d16599ddb3db8e9c477a",
+      "links": {
+        "self": "https://zenodo.org/api/records/8196385/files/Proxifier.tar.gz/content"
+      }
+    },
+    {
+      "key": "OpenStack.tar.gz",
+      "size": 5394691,
+      "checksum": "md5:66bd42c07837a094d9b0ea2d036b5713",
+      "links": {
+        "self": "https://zenodo.org/api/records/8196385/files/OpenStack.tar.gz/content"
+      }
+    },
+    {
+      "key": "Mac.tar.gz",
+      "size": 1489372,
+      "checksum": "md5:e5d0558b6ec661c739e77c7ff1b71498",
+      "links": {
+        "self": "https://zenodo.org/api/records/8196385/files/Mac.tar.gz/content"
+      }
+    },
+    {
+      "key": "Linux.tar.gz",
+      "size": 232039,
+      "checksum": "md5:6d1802d7778126f21c001c6aa7b6b106",
+      "links": {
+        "self": "https://zenodo.org/api/records/8196385/files/Linux.tar.gz/content"
+      }
+    },
+    {
+      "key": "HPC.zip",
+      "size": 2975898,
+      "checksum": "md5:15b3bcf44cf5c98e35451efa22a0de77",
+      "links": {
+        "self": "https://zenodo.org/api/records/8196385/files/HPC.zip/content"
+      }
+    },
+    {
+      "key": "HealthApp.tar.gz",
+      "size": 2296618,
+      "checksum": "md5:cec2cca71da9c4f8e33eaa9b215f1b90",
+      "links": {
+        "self": "https://zenodo.org/api/records/8196385/files/HealthApp.tar.gz/content"
+      }
+    },
+    {
+      "key": "HDFS_v3_TraceBench.zip",
+      "size": 567419398,
+      "checksum": "md5:c69999ff28933d2b163170d26c2faf64",
+      "links": {
+        "self": "https://zenodo.org/api/records/8196385/files/HDFS_v3_TraceBench.zip/content"
+      }
+    },
+    {
+      "key": "HDFS_v2.zip",
+      "size": 823700713,
+      "checksum": "md5:fee2e2a1353abc5f9e30a4ab810d5b31",
+      "links": {
+        "self": "https://zenodo.org/api/records/8196385/files/HDFS_v2.zip/content"
+      }
+    },
+    {
+      "key": "HDFS_v1.zip",
+      "size": 186645559,
+      "checksum": "md5:76a24b4d9a6164d543fb275f89773260",
+      "links": {
+        "self": "https://zenodo.org/api/records/8196385/files/HDFS_v1.zip/content"
+      }
+    },
+    {
+      "key": "Hadoop.zip",
+      "size": 3416419,
+      "checksum": "md5:34e28a9943704fd54933e2b455829fcc",
+      "links": {
+        "self": "https://zenodo.org/api/records/8196385/files/Hadoop.zip/content"
+      }
+    },
+    {
+      "key": "BGL.zip",
+      "size": 57489019,
+      "checksum": "md5:4452953c470f2d95fcb32d5f6e733f7a",
+      "links": {
+        "self": "https://zenodo.org/api/records/8196385/files/BGL.zip/content"
+      }
+    },
+    {
+      "key": "Apache.tar.gz",
+      "size": 262905,
+      "checksum": "md5:de9a42d12f9b60612631c67a5a9f8628",
+      "links": {
+        "self": "https://zenodo.org/api/records/8196385/files/Apache.tar.gz/content"
+      }
+    }
+  ]
+}

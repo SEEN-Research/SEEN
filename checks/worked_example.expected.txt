@@ -1,0 +1,94 @@
+
+mask 7 fitted order: Anchor Layout Hold
+t=1 send  a=42 x=42 | Anchor=42:hit Layout=-:absent Hold=-:absent | bits 0
+t=2 send  a=28 x=42 | Anchor=28:reject Layout=42:hit Hold=42:closed | bits 10
+t=3 retry a=51 x=42 | Anchor=51:reject Layout=-:absent Hold=42:hit | bits 10
+t=4 send  a=42 x=17 | Anchor=42:reject Layout=42:alias Hold=42:alias | bits 1 + escape
+t=5 retry a=28 x=42 | Anchor=28:reject Layout=42:hit Hold=17:closed | bits 10
+t=6 send  a=42 x=42 | Anchor=42:hit Layout=17:closed Hold=42:closed | bits 0
+t=7 retry a=60 x=60 | Anchor=60:hit Layout=42:closed Hold=42:closed | bits 0
+t=8 send  a=17 x=17 | Anchor=17:hit Layout=42:closed Hold=60:closed | bits 0
+  Anchor tests 8 hits 4 alias 0 closed 0 absent 0 price 13619
+  Layout tests 2 hits 2 alias 1 closed 3 absent 2 price 4951
+  Hold tests 1 hits 1 alias 1 closed 5 absent 1 price 4224
+  sum 22794 escapes 1
+  decoded all 8 values from 8 bytes
+  acceptance probability of each exposed test, scaled by 16384, and ideal cost of its reply
+  t=1 Anchor p 8192 = 0.500 reply 0 bits 1.00
+  t=2 Anchor p 12813 = 0.782 reply 1 bits 2.20
+  t=2 Layout p 8192 = 0.500 reply 0 bits 1.00
+  t=3 Anchor p 10240 = 0.625 reply 1 bits 1.42
+  t=3 Hold p 8192 = 0.500 reply 0 bits 1.00
+  t=4 Anchor p 6963 = 0.425 reply 1 bits 0.80
+  t=5 Anchor p 4450 = 0.272 reply 1 bits 0.46
+  t=5 Layout p 12813 = 0.782 reply 0 bits 0.35
+  t=6 Anchor p 3047 = 0.186 reply 0 bits 2.43
+  t=7 Anchor p 4388 = 0.268 reply 0 bits 1.90
+  t=8 Anchor p 6940 = 0.424 reply 0 bits 1.24
+  ideal cost of all replies 13.79 bits
+
+mask 7 fixed order: Hold Layout Anchor
+t=1 send  a=42 x=42 | Hold=-:absent Layout=-:absent Anchor=42:hit | bits 0
+t=2 send  a=28 x=42 | Hold=42:hit Layout=42:closed Anchor=28:closed | bits 0
+t=3 retry a=51 x=42 | Hold=42:hit Layout=-:absent Anchor=51:closed | bits 0
+t=4 send  a=42 x=17 | Hold=42:reject Layout=42:alias Anchor=42:alias | bits 1 + escape
+t=5 retry a=28 x=42 | Hold=17:reject Layout=42:hit Anchor=28:closed | bits 10
+t=6 send  a=42 x=42 | Hold=42:hit Layout=17:closed Anchor=42:closed | bits 0
+t=7 retry a=60 x=60 | Hold=42:reject Layout=42:alias Anchor=60:hit | bits 10
+t=8 send  a=17 x=17 | Hold=60:reject Layout=42:reject Anchor=17:hit | bits 110
+  Hold tests 7 hits 3 alias 0 closed 0 absent 1 price 12293
+  Layout tests 2 hits 1 alias 2 closed 2 absent 2 price 5975
+  Anchor tests 3 hits 3 alias 1 closed 4 absent 0 price 5504
+  sum 23772 escapes 1
+  decoded all 8 values from 8 bytes
+edge prices (units of 1/1024 bit, constant 3072 included)
+  S=0 + Hold n=7 h=3 w=12293
+  S=0 + Layout n=6 h=2 w=10716
+  S=0 + Anchor n=8 h=4 w=13619
+  S=1 + Layout n=2 h=1 w=5975
+  S=1 + Anchor n=4 h=3 w=8010
+  S=2 + Hold n=3 h=2 w=7127
+  S=2 + Anchor n=5 h=4 w=8737
+  S=3 + Anchor n=3 h=3 w=5504
+  S=4 + Hold n=3 h=2 w=7127
+  S=4 + Layout n=2 h=2 w=4951
+  S=5 + Layout n=1 h=1 w=4224
+  S=6 + Hold n=1 h=1 w=4224
+
+mask 63 fitted order: Layout Lag2 Anchor Hold Key Shift
+t=1 send  a=42 x=42 | Layout=-:absent Lag2=-:absent Anchor=42:hit Hold=-:absent Key=-:absent Shift=-:absent | bits 0
+t=2 send  a=28 x=42 | Layout=42:hit Lag2=-:absent Anchor=28:closed Hold=42:closed Key=-:absent Shift=28:closed | bits 0
+t=3 retry a=51 x=42 | Layout=-:absent Lag2=42:hit Anchor=51:closed Hold=42:closed Key=-:absent Shift=65:closed | bits 0
+t=4 send  a=42 x=17 | Layout=42:reject Lag2=42:alias Anchor=42:alias Hold=42:alias Key=42:alias Shift=33:reject | bits 11 + escape
+t=5 retry a=28 x=42 | Layout=42:hit Lag2=42:closed Anchor=28:closed Hold=17:closed Key=42:closed Shift=3:closed | bits 0
+t=6 send  a=42 x=42 | Layout=17:reject Lag2=17:alias Anchor=42:hit Hold=42:closed Key=17:closed Shift=56:closed | bits 10
+t=7 retry a=60 x=60 | Layout=42:reject Lag2=42:alias Anchor=60:hit Hold=42:closed Key=-:absent Shift=60:closed | bits 10
+t=8 send  a=17 x=17 | Layout=42:reject Lag2=42:alias Anchor=17:hit Hold=60:closed Key=-:absent Shift=17:closed | bits 10
+  Layout tests 6 hits 2 alias 0 closed 0 absent 2 price 10716
+  Lag2 tests 1 hits 1 alias 4 closed 1 absent 2 price 4224
+  Anchor tests 4 hits 4 alias 1 closed 3 absent 0 price 5962
+  Hold tests 0 hits 0 alias 1 closed 6 absent 1 price 3072
+  Key tests 0 hits 0 alias 1 closed 2 absent 5 price 3072
+  Shift tests 1 hits 0 alias 0 closed 6 absent 1 price 4224
+  sum 31270 escapes 1
+  decoded all 8 values from 8 bytes
+
+mask 63 fixed order: Hold Layout Anchor Key Lag2 Shift
+t=1 send  a=42 x=42 | Hold=-:absent Layout=-:absent Anchor=42:hit Key=-:absent Lag2=-:absent Shift=-:absent | bits 0
+t=2 send  a=28 x=42 | Hold=42:hit Layout=42:closed Anchor=28:closed Key=-:absent Lag2=-:absent Shift=28:closed | bits 0
+t=3 retry a=51 x=42 | Hold=42:hit Layout=-:absent Anchor=51:closed Key=-:absent Lag2=42:closed Shift=65:closed | bits 0
+t=4 send  a=42 x=17 | Hold=42:reject Layout=42:alias Anchor=42:alias Key=42:alias Lag2=42:alias Shift=33:reject | bits 11 + escape
+t=5 retry a=28 x=42 | Hold=17:reject Layout=42:hit Anchor=28:closed Key=42:closed Lag2=42:closed Shift=3:closed | bits 10
+t=6 send  a=42 x=42 | Hold=42:hit Layout=17:closed Anchor=42:closed Key=17:closed Lag2=17:closed Shift=56:closed | bits 0
+t=7 retry a=60 x=60 | Hold=42:reject Layout=42:alias Anchor=60:hit Key=-:absent Lag2=42:closed Shift=60:closed | bits 10
+t=8 send  a=17 x=17 | Hold=60:reject Layout=42:reject Anchor=17:hit Key=-:absent Lag2=42:closed Shift=17:closed | bits 110
+  Hold tests 7 hits 3 alias 0 closed 0 absent 1 price 12293
+  Layout tests 2 hits 1 alias 2 closed 2 absent 2 price 5975
+  Anchor tests 3 hits 3 alias 1 closed 4 absent 0 price 5504
+  Key tests 0 hits 0 alias 1 closed 2 absent 5 price 3072
+  Lag2 tests 0 hits 0 alias 1 closed 5 absent 2 price 3072
+  Shift tests 1 hits 0 alias 0 closed 6 absent 1 price 4224
+  sum 34140 escapes 1
+  decoded all 8 values from 8 bytes
+
+automatic choice for these 8 values: ordinary route

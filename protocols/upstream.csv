@@ -1,0 +1,6 @@
+name,repository,commit,scope
+lognexus,https://github.com/OpsPAI/LogNexus.git,971d8984cbf024d20ab4873b4befd911427aabb9,official RQ1 default and parallel
+denum,https://github.com/gaiusyu/Denum.git,a3a697564e378643461e27ab92ea44b098424c35,four concurrent chunks and cstring header
+loglite,https://github.com/benzhaotang/LogLite.git,68f851ef673ac6fa45f26513df08613151624bd2,fixed central chunks
+logzip,https://github.com/logpai/logzip.git,e3663520d609020d0cf0fe74917b65f9086c1a6f,cited only
+logshrink,https://github.com/IntelligentDDS/LogShrink.git,59ce49434eec06c709c7e16027a46214a6c37961,cited only

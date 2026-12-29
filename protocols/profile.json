@@ -1,0 +1,65 @@
+{
+  "key": "S01",
+  "title": "SEEN",
+  "method": "pulse",
+  "header": "hazard",
+  "external": "LI",
+  "arms": [
+    "minimal",
+    "nooffer",
+    "natural"
+  ],
+  "matched": "matched",
+  "center": [
+    "pulse",
+    "minimal",
+    "noids",
+    "onlyids",
+    "nooffer",
+    "natural",
+    "zero",
+    "nocross",
+    "subset",
+    "history",
+    "notag",
+    "t0_pulse",
+    "matched"
+  ],
+  "extarms": [
+    "minimal",
+    "natural",
+    "nocross",
+    "noids",
+    "nooffer",
+    "subset",
+    "xz6",
+    "zero",
+    "zstd3"
+  ],
+  "sim": "risk_sim",
+  "checks": [
+    "integers",
+    "hazard",
+    "hclock",
+    "ranks",
+    "risk"
+  ],
+  "kits": [
+    "census.cpp",
+    "census.py",
+    "liberty.py",
+    "intervention.cpp",
+    "intervention.py"
+  ],
+  "other": [
+    "cfdr_hold.py",
+    "risk_sim.py"
+  ],
+  "tests": [
+    "pulse",
+    "minimal",
+    "natural",
+    "nooffer",
+    "matched"
+  ]
+}

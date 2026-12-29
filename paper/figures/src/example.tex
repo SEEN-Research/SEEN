@@ -1,0 +1,62 @@
+\documentclass[tikz,border=0pt]{standalone}
+\input{figstyle}
+\begin{document}
+\begin{tikzpicture}[x=1pt,y=1pt]
+\useasboundingbox (0,0) rectangle (395.8,276);
+\tikzset{c/.style={anchor=base,inner sep=0pt},l/.style={anchor=base west,inner sep=0pt}}
+\newcommand{\cell}[4]{\fill[#3] (#1-32,#2-3.7) rectangle (#1+32,#2+8.6);\node[c] at (#1,#2) {#4};}
+\newcommand{\hit}[3]{\fill[main] (#1-32,#2-3.7) rectangle (#1+32,#2+8.6);\node[c,text=white] at (#1,#2) {#3 accept};}
+\newcommand{\rej}[3]{\cell{#1}{#2}{warm!45}{#3 reject}}
+\newcommand{\ali}[3]{\cell{#1}{#2}{void}{#3 alias}\draw[line,densely dotted] (#1-31.8,#2-3.5) rectangle (#1+31.8,#2+8.4);}
+\newcommand{\clo}[2]{\node[c] at (#1,#2) {stopped};}
+\newcommand{\abs}[2]{\node[c] at (#1,#2) {absent};}
+% ---------------------------------------------------------------- (a) trace
+\foreach \x/\t in {168/{1. Anchor},238/{2. Layout},308/{3. Hold}}\node[c] at (\x,266) {\t};
+\node[l] at (2,266) {i};\node[l] at (16,266) {record};\node[l] at (347,266) {replies};
+\draw[line] (0,260.6)--(395.8,260.6);
+\foreach \i/\r/\y in {1/{send\ \ src=42 dst=42}/249,2/{send\ \ src=28 dst=42}/235.2,3/{retry\ src=51 dst=42}/221.4,4/{send\ \ src=42 dst=17}/207.6,
+ 5/{retry\ src=28 dst=42}/193.8,6/{send\ \ src=42 dst=42}/180,7/{retry\ src=60 dst=60}/166.2,8/{send\ \ src=17 dst=17}/152.4}
+ {\node[l] at (2,\y) {\i};\node[l] at (16,\y) {\r};}
+\hit{168}{249}{42}\abs{238}{249}\abs{308}{249}\node[l] at (347,249) {0};
+\rej{168}{235.2}{28}\hit{238}{235.2}{42}\clo{308}{235.2}\node[l] at (347,235.2) {1 0};
+\rej{168}{221.4}{51}\abs{238}{221.4}\hit{308}{221.4}{42}\node[l] at (347,221.4) {1 0};
+\rej{168}{207.6}{42}\ali{238}{207.6}{42}\ali{308}{207.6}{42}\node[l] at (347,207.6) {1, esc.\ 17};
+\rej{168}{193.8}{28}\hit{238}{193.8}{42}\clo{308}{193.8}\node[l] at (347,193.8) {1 0};
+\hit{168}{180}{42}\clo{238}{180}\clo{308}{180}\node[l] at (347,180) {0};
+\hit{168}{166.2}{60}\clo{238}{166.2}\clo{308}{166.2}\node[l] at (347,166.2) {0};
+\hit{168}{152.4}{17}\clo{238}{152.4}\clo{308}{152.4}\node[l] at (347,152.4) {0};
+\draw[line] (0,146)--(395.8,146);
+\node[c] at (198,134) {(a)};
+% ---------------------------------------------------------------- (b) histories
+\node[c] at (76,115) {tests};\node[c] at (76,104) {read};\node[c] at (104,115) {hits};\node[c] at (104,104) {read};
+\node[c] at (138,115) {next};\node[c] at (138,104) {accept};\node[l] at (2,104) {history};
+\draw[line] (0,98.4)--(157,98.4);
+\foreach \n/\y/\a/\b/\p in {Hold/86/1/1/.67,Layout/72.4/2/2/.75,Anchor/58.8/8/4/.50}
+ {\node[l] at (2,\y) {\n};\node[c] at (76,\y) {\a};\node[c] at (104,\y) {\b};\node[c] at (138,\y) {\p};}
+\draw[line] (0,53)--(157,53);
+\node[l] at (2,41.4) {Layout, all};\node[l] at (2,30.4) {records};
+\node[c] at (76,36) {8};\node[c] at (104,36) {2};\node[c] at (138,36) {.30};
+\draw[line] (0,24.6)--(157,24.6);
+\node[c] at (78,4) {(b)};
+% ---------------------------------------------------------------- (c) lattice
+\tikzset{n/.style={draw=line,fill=white,minimum width=33pt,minimum height=25pt,align=center,inner sep=1pt},
+ w/.style={sloped,above,inner sep=1.1pt},b/.style={line width=1.6pt,draw=main}}
+\node[n,minimum width=26pt] (o) at (182,69) {none\\0};
+\node[n] (h) at (238,111) {H\\9.0};\node[n] (l) at (238,69) {L\\7.5};\node[n] (a) at (238,27) {A\\10.3};
+\node[n] (hl) at (313,111) {H L\\11.4};\node[n] (ha) at (313,69) {H A\\13.8};\node[n] (la) at (313,27) {L A\\12.1};
+\node[n,minimum width=34pt] (f) at (378,69) {H L A\\13.3};
+\draw[->] (o.north east)--(h.west) node[w,midway] {9.0};
+\draw[->] (o.east)--(l.west) node[w,midway] {7.5};
+\draw[->,b] (o.south east)--(a.west) node[w,midway,below] {10.3};
+\draw[->] (h.east)--(hl.west) node[w,midway] {2.8};
+\draw[->] (h.south east)--(ha.north west) node[w,pos=.2] {4.8};
+\draw[->] (l.north east)--(hl.south west) node[w,pos=.72] {4.0};
+\draw[->] (l.south east)--(la.north west) node[w,pos=.2] {5.5};
+\draw[->] (a.north east)--(ha.south west) node[w,pos=.72] {4.0};
+\draw[->,b] (a.east)--(la.west) node[w,midway,below] {1.8};
+\draw[->] (hl.south east)--(f.north) node[w,pos=.42] {2.4};
+\draw[->] (ha.east)--(f.west) node[w,midway] {1.1};
+\draw[->,b] (la.north east)--(f.south) node[w,pos=.42,below] {1.1};
+\node[c] at (280,4) {(c)};
+\end{tikzpicture}
+\end{document}

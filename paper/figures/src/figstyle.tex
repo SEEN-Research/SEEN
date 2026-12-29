@@ -1,0 +1,29 @@
+% Shared style. One face and one size for every figure: Times New Roman regular, 9.4 TeX points.
+% The font is found by family name. A folder can be given instead:
+%   lualatex '\def\FigureFontPath{/path/to/fonts/}\input{system.tex}'
+\usepackage{fontspec}
+\ifdefined\FigureFontPath
+  \setmainfont{Times New Roman.ttf}[Path=\FigureFontPath,BoldFont=Times New Roman.ttf,ItalicFont=Times New Roman.ttf]
+\else
+  \setmainfont{Times New Roman}[BoldFont=Times New Roman,ItalicFont=Times New Roman]
+\fi
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,decorations.pathreplacing}
+\definecolor{ink}{HTML}{1C1C1C}
+\definecolor{main}{HTML}{1F5F8B}
+\definecolor{warm}{HTML}{D9822B}
+\definecolor{pale}{HTML}{BFD1DD}
+\definecolor{void}{HTML}{F4F4F2}
+\definecolor{line}{HTML}{6F7780}
+\definecolor{sent}{HTML}{FBE9CF}
+\definecolor{enc}{HTML}{E3EDF4}
+\definecolor{state}{HTML}{ECEFE2}
+\newcommand{\figtext}{\fontsize{9.4}{10.9}\selectfont}
+\AtBeginDocument{\figtext\color{ink}}
+\tikzset{every node/.append style={font=\figtext,text=ink,inner sep=1.5pt},
+  >={Stealth[length=4.4pt,width=3.8pt]},line width=.5pt}
+\pgfplotsset{every axis/.append style={
+  tick label style={font=\figtext,text height=6.4pt,text depth=2pt},label style={font=\figtext},
+  axis line style={line,line width=.45pt},tick style={line,line width=.45pt},
+  major tick length=2.4pt,tick align=outside,axis lines*=left,scale only axis,clip=false}}

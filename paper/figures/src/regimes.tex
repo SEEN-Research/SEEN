@@ -1,0 +1,52 @@
+\documentclass[tikz,border=0pt]{standalone}
+\input{figstyle}
+\begin{document}
+\begin{tikzpicture}[x=1pt,y=1pt]
+\useasboundingbox (0,0) rectangle (395.8,168);
+\node[anchor=base,inner sep=0pt] at (212,158) {\tikz[baseline=-2.6pt]{\draw plot[only marks,mark=*,mark size=2.2pt,mark options={fill=main,draw=main}] coordinates {(0,0)};}\hspace{3pt}1 layout\hspace{10pt}\tikz[baseline=-2.6pt]{\draw plot[only marks,mark=square*,mark size=2.1pt,mark options={fill=warm,draw=warm!80!black}] coordinates {(0,0)};}\hspace{3pt}16 layouts\hspace{10pt}\tikz[baseline=-2.6pt]{\draw plot[only marks,mark=triangle*,mark size=2.8pt,mark options={fill=white,draw=ink,line width=.7pt}] coordinates {(0,0)};}\hspace{3pt}256 layouts};
+\begin{axis}[at={(35pt,39pt)},anchor=south west,width=155pt,height=111pt,ymin=-15,ymax=32,ytick={-10,0,10,20,30},yticklabels={{−10},{0},{10},{20},{30}},xmin=-.5,xmax=4.5,xtick={0,1,2,3,4},xticklabels={new,hold,anchor,mixed,alias},xlabel={Source of the value},xlabel style={yshift=-1pt},ylabel={List saving (\%)},ylabel style={yshift=-1pt}]
+\draw[line,densely dashed] (axis cs:-.5,0)--(axis cs:4.5,0);
+\draw[line,line width=.8pt] (axis cs:-0.24,0)--(axis cs:-0.24,0);
+\draw[line,line width=.8pt] (axis cs:0.76,0.81376)--(axis cs:0.76,0.8161);
+\draw[line,line width=.8pt] (axis cs:1.76,0.53204)--(axis cs:1.76,0.59296);
+\draw[line,line width=.8pt] (axis cs:2.76,25.687)--(axis cs:2.76,25.819);
+\draw[line,line width=.8pt] (axis cs:3.76,26.46)--(axis cs:3.76,28.198);
+\addplot[only marks,mark=*,mark size=2.2pt,mark options={fill=main,draw=main}] coordinates {(-0.24,0) (0.76,0.814687) (1.76,0.555629) (2.76,25.7478) (3.76,27.1655)};
+\draw[line,line width=.8pt] (axis cs:0.0,0)--(axis cs:0.0,0);
+\draw[line,line width=.8pt] (axis cs:1.0,0.73792)--(axis cs:1.0,0.75304);
+\draw[line,line width=.8pt] (axis cs:2.0,0.4957)--(axis cs:2.0,0.52889);
+\draw[line,line width=.8pt] (axis cs:3.0,23.481)--(axis cs:3.0,23.65);
+\draw[line,line width=.8pt] (axis cs:4.0,-10.979)--(axis cs:4.0,-10.481);
+\addplot[only marks,mark=square*,mark size=2.1pt,mark options={fill=warm,draw=warm!80!black}] coordinates {(0,0) (1,0.743526) (2,0.506904) (3,23.557) (4,-10.7381)};
+\draw[line,line width=.8pt] (axis cs:0.24,0)--(axis cs:0.24,0);
+\draw[line,line width=.8pt] (axis cs:1.24,0.67956)--(axis cs:1.24,0.68892);
+\draw[line,line width=.8pt] (axis cs:2.24,0.4545)--(axis cs:2.24,0.46253);
+\draw[line,line width=.8pt] (axis cs:3.24,22.065)--(axis cs:3.24,22.207);
+\draw[line,line width=.8pt] (axis cs:4.24,12.307)--(axis cs:4.24,21.965);
+\addplot[only marks,mark=triangle*,mark size=2.8pt,mark options={fill=white,draw=ink,line width=.7pt}] coordinates {(0.24,0) (1.24,0.683189) (2.24,0.458589) (3.24,22.1225) (4.24,18.7431)};
+\end{axis}
+\node[anchor=base,inner sep=0pt] at (112.5,3) {(a)};
+\begin{axis}[at={(235pt,39pt)},anchor=south west,width=155pt,height=111pt,ymin=-2.1,ymax=1.1,ytick={-2,-1,0,1},yticklabels={{−2},{−1},{0},{1}},xmin=-.5,xmax=4.5,xtick={0,1,2,3,4},xticklabels={new,hold,anchor,mixed,alias},xlabel={Source of the value},xlabel style={yshift=-1pt},ylabel={Order saving (\%)},ylabel style={yshift=-1pt}]
+\draw[line,densely dashed] (axis cs:-.5,0)--(axis cs:4.5,0);
+\draw[line,line width=.8pt] (axis cs:-0.24,0)--(axis cs:-0.24,0);
+\draw[line,line width=.8pt] (axis cs:0.76,0)--(axis cs:0.76,0);
+\draw[line,line width=.8pt] (axis cs:1.76,-0.0069499)--(axis cs:1.76,-0.001393);
+\draw[line,line width=.8pt] (axis cs:2.76,-0.0014346)--(axis cs:2.76,0.0028707);
+\draw[line,line width=.8pt] (axis cs:3.76,-1.8479)--(axis cs:3.76,0.14116);
+\addplot[only marks,mark=*,mark size=2.2pt,mark options={fill=main,draw=main}] coordinates {(-0.24,0) (0.76,0) (1.76,-0.00324554) (2.76,0.000478686) (3.76,-1.17576)};
+\draw[line,line width=.8pt] (axis cs:0.0,0)--(axis cs:0.0,0);
+\draw[line,line width=.8pt] (axis cs:1.0,0)--(axis cs:1.0,0);
+\draw[line,line width=.8pt] (axis cs:2.0,0.0012773)--(axis cs:2.0,0.0025503);
+\draw[line,line width=.8pt] (axis cs:3.0,-0.014349)--(axis cs:3.0,-0.013016);
+\draw[line,line width=.8pt] (axis cs:4.0,0.56371)--(axis cs:4.0,0.60741);
+\addplot[only marks,mark=square*,mark size=2.1pt,mark options={fill=warm,draw=warm!80!black}] coordinates {(0,0) (1,0) (2,0.00170192) (3,-0.0139012) (4,0.583608)};
+\draw[line,line width=.8pt] (axis cs:0.24,0)--(axis cs:0.24,0);
+\draw[line,line width=.8pt] (axis cs:1.24,0)--(axis cs:1.24,0);
+\draw[line,line width=.8pt] (axis cs:2.24,-0.0023634)--(axis cs:2.24,0);
+\draw[line,line width=.8pt] (axis cs:3.24,0.0048058)--(axis cs:3.24,0.007226);
+\draw[line,line width=.8pt] (axis cs:4.24,0.39078)--(axis cs:4.24,0.3959);
+\addplot[only marks,mark=triangle*,mark size=2.8pt,mark options={fill=white,draw=ink,line width=.7pt}] coordinates {(0.24,0) (1.24,0) (2.24,-0.00118107) (3.24,0.0064177) (4.24,0.393364)};
+\end{axis}
+\node[anchor=base,inner sep=0pt] at (312.5,3) {(b)};
+\end{tikzpicture}
+\end{document}
