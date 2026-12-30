@@ -1,57 +1,57 @@
 \documentclass[tikz,border=0pt]{standalone}
 \input{figstyle}
 \begin{document}
-\begin{tikzpicture}[x=1pt,y=1pt]
-\useasboundingbox (0,0) rectangle (395.8,329);
-\tikzset{c/.style={anchor=base,inner sep=0pt},l/.style={anchor=base west,inner sep=0pt},r/.style={anchor=base east,inner sep=0pt}}
-\newcommand{\fld}[5]{\draw[line,fill=#5] (#1,#2) rectangle (#1+#3,#2+15);\node[c] at ({#1+#3/2},#2+4.6) {#4};}
-% ================================================================= (a) from records to one frame
-\begin{scope}[yshift=24pt]
-\draw[line,fill=white] (.3,254) rectangle (108,303.6);
-\foreach \n/\y in {4/291,5/275,6/259}{\node[l] at (5,\y) {\n};}
-\node[l] at (16,291) {send\ \ src=42 dst=17};\node[l] at (16,275) {retry src=28 dst=42};\node[l] at (16,259) {send\ \ src=42 dst=42};
-\draw[->] (108,279)--(134,279);
-\draw[line,fill=enc] (134,279) rectangle (234,295);\node[l] at (140,283.4) {send\ \ src=\_\ dst=\_};
-\draw[line,fill=enc] (134,263) rectangle (234,279);\node[l] at (140,267.4) {retry src=\_\ dst=\_};
-\draw[->] (234,279)--(256,279);
-\draw[line,fill=white] (256,257) rectangle (386,299);
-\node[l] at (261,285.6) {src};\foreach \v/\x in {42/279,28/314,42/349}{\fld{\x}{281}{34}{\v}{enc}}
-\node[l] at (261,264.6) {dst};\foreach \v/\x in {17/279,42/314,42/349}{\fld{\x}{260}{34}{\v}{pale}}
-\draw[->] (290,257)--(290,249)--(34,249)--(34,234);
-\draw[->] (184,295)--(184,302.5)--(391,302.5)--(391,219);
-% automatic choice: thin arrows to all three routes
-\draw[line,fill=enc] (.3,182) rectangle (69,234);
-\node[c] at (34.6,219) {pilot of up to};\node[c] at (34.6,204) {2,048 values};\node[c] at (34.6,189) {picks a route};
-\draw (69,208)--(81,208) (81,226.5)--(81,189.5);
-\foreach \y in {226.5,208,189.5}{\draw[->] (81,\y)--(97,\y);}
-\fld{97}{219}{42}{test list}{pale}\fld{139}{219}{37}{widths}{sent}\fld{176}{219}{30}{order}{sent}\fld{206}{219}{35}{center}{sent}\fld{241}{219}{35}{length}{sent}\fld{276}{219}{37}{replies}{sent}\fld{313}{219}{43}{escapes}{sent}
-\fld{97}{200.5}{42}{event}{white}\fld{139}{200.5}{37}{widths}{sent}\fld{176}{200.5}{30}{base}{sent}\fld{206}{200.5}{35}{length}{sent}\fld{241}{200.5}{37}{replies}{sent}\fld{278}{200.5}{48}{residuals}{sent}
-\fld{97}{182}{42}{ordinary}{white}\fld{139}{182}{37}{widths}{sent}\fld{176}{182}{64}{coded values}{sent}
-\draw (356,226.5)--(362,226.5)--(362,189.5)--(240,189.5) (326,208)--(362,208);
-\draw[->] (362,208)--(372,208);\draw[line,fill=white] (372,197) rectangle (395.5,219);\node[c] at (383.8,204.6) {XZ};
-% demonstrated path: the supplied channel goes to the test list directly
-\draw[->,main,line width=1.7pt] (331,260)--(331,241.5)--(118,241.5)--(118,234);
-\node[c] at (198,166) {(a)};
-\end{scope}
-% ================================================================= (b) one value and its inverse
-\node[l] at (.3,167) {record 5, candidates};\node[c] at (137,167) {encode 42};\node[c] at (262,167) {test histories};\node[c] at (374.2,167) {decode};
-\draw[line,fill=state] (.3,34) rectangle (76,138);\draw[line,line width=.35pt] (.3,105)--(76,105) (.3,67)--(76,67);
-\foreach \n/\v/\y in {Anchor/28/120.7,Layout/42/82.7,Hold/17/44.7}{\node[l] at (6,\y) {\n};\node[r] at (70,\y) {\v};}
-\foreach \y in {110,72,34}{\draw[line,fill=enc] (104,\y) rectangle (170,\y+28);\draw[line,fill=state] (224,\y) rectangle (300,\y+28);\draw[line,fill=enc] (353,\y) rectangle (395.4,\y+28);}
-\draw[->] (76,124)--(104,124);\draw[->] (76,86)--(104,86);
-\node[c] at (137,120.7) {28 = 42? no};\node[c] at (137,82.7) {42 = 42? yes};\node[c] at (137,44.7) {stopped};
-\draw[->] (137,110)--(137,100);\draw[->] (137,72)--(137,62);
-\draw[line,fill=sent] (188,34) rectangle (204,138);\node[rotate=90,inner sep=0pt] at (196,86) {range encoder};
-\draw[line,fill=sent] (318,34) rectangle (334,138);\node[rotate=90,inner sep=0pt] at (326,86) {range decoder};
-\draw[->] (170,124)--(188,124) node[midway,above=1.6pt] {1};\draw[->] (170,86)--(188,86) node[midway,above=1.6pt] {0};
-\draw[->] (334,124)--(353,124) node[midway,above=1.6pt] {1};\draw[->] (334,86)--(353,86) node[midway,above=1.6pt] {0};
-\node[c] at (262,128.4) {Anchor 1 of 4};\node[c] at (262,115.6) {p = .272};\node[c] at (262,90.4) {Layout 1 of 1};\node[c] at (262,77.6) {p = .782};
-\node[c] at (262,52.4) {Hold 1 of 1};\node[c] at (262,39.6) {unchanged};
-\foreach \y in {124,86}{\draw[->] (224,\y)--(204,\y);\draw[->] (300,\y)--(318,\y);}
-\node[c] at (374.2,120.7) {drop 28};\node[c] at (374.2,82.7) {take 42};\node[c] at (374.2,44.7) {stopped};
-\draw[->] (374.2,110)--(374.2,100);\draw[->] (374.2,72)--(374.2,62);
-\draw[->,main,line width=1.7pt] (196,138)--(196,152)--(326,152)--(326,138);\node[fill=white,inner sep=2.5pt] at (262,152) {reply bytes};
-\draw[->] (374.2,34)--(374.2,20)--(38,20)--(38,34);\node[fill=white,inner sep=3pt] at (205,20) {decoded 42 updates the candidates};
-\node[c] at (198,2.6) {(b)};
+% y grows downward. Encoding runs left to right in the upper half, decoding right to left in the lower half.
+\begin{tikzpicture}[x=1pt,y=-1pt]
+\useasboundingbox (0,-19) rectangle (395.8,188);
+\definecolor{slate}{HTML}{3F4A55}
+\tikzset{c/.style={anchor=base,inner sep=0pt},l/.style={anchor=base west,inner sep=0pt},
+ thread/.style={main,line width=1.7pt},plain/.style={line,fill=white},choice/.style={line,fill=warm!45},stored/.style={line,fill=sent},
+ state/.style={line,densely dashed,fill=white},traced/.style={main,line width=1.1pt,fill=pale},group/.style={slate,line width=1pt}}
+% \cell{x}{y}{width}{height}{style}{text}: upper left corner, text centred on one line
+\newcommand{\cell}[6]{\draw[#5] (#1,#2) rectangle (#1+#3,#2+#4);\node[c] at ({#1+#3/2},{#2+#4/2+3.1}) {#6};}
+% \fwd and \bwd{x0}{x1}{y}{text}: headings of the encoding and decoding steps, drawn as arrows
+\newcommand{\fwd}[4]{\fill[slate] (#1,#3)--(#2-5,#3)--(#2,#3+7)--(#2-5,#3+14)--(#1,#3+14)--(#1+5,#3+7)--cycle;\node[c,text=white] at ({(#1+#2)/2},#3+10.1) {#4};}
+\newcommand{\bwd}[4]{\fill[slate] (#2,#3)--(#1+5,#3)--(#1,#3+7)--(#1+5,#3+14)--(#2,#3+14)--(#2-5,#3+7)--cycle;\node[c,text=white] at ({(#1+#2)/2},#3+10.1) {#4};}
+% \radio{x}{y}{number of the chosen route}: one choice among three routes
+\newcommand{\radio}[3]{\foreach \k/\o in {1/17,2/50,3/87}{\draw[ink,fill=white,line width=.6pt] (#1+\o,#2) circle (3.3);\ifnum\k=#3 \fill[ink] (#1+\o,#2) circle (1.9);\fi}}
+\fwd{0}{95}{-19}{1 split}\fwd{94}{207}{-19}{2 choose a route}\fwd{206}{331}{-19}{3 code}\fwd{330}{395.8}{-19}{4 pack}
+\bwd{0}{208}{174}{7 print}\bwd{207}{331}{174}{6 decode}\bwd{330}{395.8}{174}{5 unpack}
+% ---------------------------------------------------------------- shaded: route choice and scan
+\fill[void] (97,0) rectangle (203,91);
+\fill[enc] (206,48.5) rectangle (329,119.5);
+% ---------------------------------------------------------------- 1 split and 7 print
+\foreach \r/\l/\s/\d in {0/17/34/62,156/139/122/105}{
+ \cell{0}{\r}{92}{13}{traced}{5\ \ retry src=28 dst=42}
+ \cell{9}{\l}{83}{13}{plain}{retry src=\_\ dst=\_}
+ \foreach \n/\a/\b/\e/\y in {src/42/28/42/\s,dst/17/42/42/\d}{\cell{9}{\y}{23}{13}{plain}{\n}\cell{32}{\y}{20}{13}{plain}{\a}\cell{72}{\y}{20}{13}{plain}{\e}\cell{52}{\y}{20}{13}{traced}{\b}}}
+\draw[->] (3.5,23.5)--(9,23.5);\draw[->] (3.5,40.5)--(9,40.5);\draw[thread,->] (3.5,13)--(3.5,68.5)--(9,68.5);
+\draw (9,145.5)--(3.5,145.5) (9,128.5)--(3.5,128.5);\draw[thread,->] (9,111.5)--(3.5,111.5)--(3.5,156);
+% ---------------------------------------------------------------- 2 choose one route per channel
+\foreach \x/\a/\b/\e in {114/ordinary/always/{},147/event/m ≥ 40/{},184/test list/{m ≥ 64,}/b ≥ 32 B}{\node[c] at (\x,9.6) {\a};\node[c] at (\x,20.6) {\b};\node[c] at (\x,31) {\e};}
+\draw[plain] (97,34) rectangle (203,47);\radio{97}{40.5}{1}
+\node[c] at (150,57.6) {automatic for m = 8};
+\draw[traced,fill=white] (97,62) rectangle (203,75);\radio{97}{68.5}{3}
+\node[c] at (150,85.6) {forced for the trace};
+\node[c] at (150,146) {no pilot: the decoder};\node[c] at (150,158) {reads the stored choices};
+% ---------------------------------------------------------------- 3 code and 6 decode
+\cell{208}{34}{119.5}{13}{plain}{raw, differences, runs, …}\cell{208}{122}{119.5}{13}{plain}{inverse of the same form}
+\foreach \i/\n/\t/\v/\p/\u/\q in {0/Anchor/{≠ 42}/28/{p .272}/drop/plain,1/Layout/{= 42}/42/{p .782}/take/plain,2/Hold/stopped/17/{}/stopped/state}{
+ \cell{208+30.6*\i}{50}{30.6}{12}{choice}{\n}\cell{208+30.6*\i}{62}{30.6}{13}{\q}{\t}
+ \cell{208+30.6*\i}{78}{30.6}{12}{state}{\v}\cell{208+30.6*\i}{90}{30.6}{12}{state}{\p}\cell{208+30.6*\i}{105}{30.6}{13}{\q}{\u}}
+\draw[plain] (316,50) rectangle (327.5,118);\node[rotate=90,inner sep=0pt] at (321.7,84) {range coder};
+\node[c] at (307.4,63.4) {1 0};\node[c] at (308.4,106.4) {1 0};
+% ---------------------------------------------------------------- 4 pack and 5 unpack
+\cell{336}{0}{59.4}{12}{plain}{header, 29 B}
+\foreach \y/\s/\t in {17/stored/layouts,30/choice/{src: ordinary},42/stored/{widths, values},55/choice/{dst: test list},67/stored/widths,79/choice/{order, center},91/stored/{reply bytes},103/stored/escapes,116/plain/{more channels}}{\cell{336}{\y}{59.4}{12}{\s}{\t}}
+\draw[group] (334,15) rectangle (395.3,143);\node[c] at (365,138.5) {one XZ stream};
+% ---------------------------------------------------------------- lanes
+\draw[->] (92,23.5)--(94.5,23.5)--(94.5,-2.5)--(330.5,-2.5)--(330.5,23)--(336,23);
+\draw[->] (365,143)--(365,170.5)--(94.5,170.5)--(94.5,145.5)--(92,145.5);
+\draw[->] (92,40.5)--(97,40.5);\draw[->] (203,40.5)--(208,40.5);\draw[->] (327.5,40.5)--(336,40.5);
+\draw[->] (334,128.5)--(327.5,128.5);\draw[->] (208,128.5)--(92,128.5);
+\draw[thread,->] (92,68.5)--(97,68.5);\draw[thread,->] (203,68.5)--(208,68.5);\draw[thread,->] (299.8,68.5)--(316,68.5);
+\draw[thread,->] (327.5,68.5)--(331.2,68.5)--(331.2,93.6)--(336,93.6);
+\draw[thread,->] (336,100.4)--(331.2,100.4)--(331.2,111.5)--(327.5,111.5);\draw[thread,->] (316,111.5)--(299.8,111.5);\draw[thread,->] (208,111.5)--(92,111.5);
 \end{tikzpicture}
 \end{document}

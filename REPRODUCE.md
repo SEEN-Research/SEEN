@@ -37,7 +37,7 @@ The figures use Times New Roman, found by family name. If the font is in a folde
 | Statements in the text | `paper/scripts/recompute.py`, `check_numbers.py` | `results`, `protocols` |
 | Tables 3 to 7 | `paper/scripts/make_tables.py` | `results`, `protocols/published_rq1.csv` |
 | Figures 3 to 6 | `paper/scripts/make_figures.py` | `results` |
-| Figures 1 and 2 | `paper/figures/src/example.tex`, `codec.tex` | values printed by `code/worked_example.cpp` |
+| Figures 1 and 2 | `paper/figures/src/codec.tex`, `example.tex` | values printed by `code/worked_example.cpp` |
 | Table 2 | `code/history_model.cpp`, `paper/scripts/history_model.py` | generated tests |
 
 `code/worked_example.cpp` applies the test-list routine directly to a supplied channel of eight values, with three of the six predictors. It prints the trace, the search, and the acceptance probability and ideal cost of every reply (`checks/worked_example.expected.txt`). The automatic choice of a route is `fit` in `code/bench/variants/hazard.hpp`. It offers the test list to channels with at least 64 pilot values and an estimate of at least 32 bytes, and it runs in the round trips, the generated logs, and the full experiment.

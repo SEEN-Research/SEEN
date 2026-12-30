@@ -2,10 +2,10 @@
 \input{figstyle}
 \begin{document}
 \begin{tikzpicture}[x=1pt,y=1pt]
-\useasboundingbox (0,0) rectangle (395.8,161);
-\node[anchor=base,inner sep=0pt] at (112.5,151) {\tikz[baseline=-2.6pt]{\draw plot[only marks,mark=*,mark size=2.2pt,mark options={fill=main,draw=main}] coordinates {(0,0)};}\hspace{3pt}SEEN\hspace{10pt}\tikz[baseline=-2.6pt]{\draw plot[only marks,mark=square*,mark size=2.1pt,mark options={fill=warm,draw=warm!80!black}] coordinates {(0,0)};}\hspace{3pt}LogNexus};
-\node[anchor=base,inner sep=0pt] at (312.5,151) {\tikz[baseline=-2.6pt]{\draw plot[only marks,mark=*,mark size=2.2pt,mark options={fill=main,draw=main}] coordinates {(0,0)};}\hspace{3pt}over LogNexus\hspace{10pt}\tikz[baseline=-2.6pt]{\draw plot[only marks,mark=triangle*,mark size=2.8pt,mark options={fill=white,draw=ink,line width=.7pt}] coordinates {(0,0)};}\hspace{3pt}over no event coding};
-\begin{axis}[at={(35pt,39pt)},anchor=south west,width=155pt,height=104pt,ymode=log,ymin=.2,ymax=400,minor ytick={},ytick={1,10,100},yticklabels={{1},{10},{100}},xmin=-.7,xmax=15.7,xtick={0,3,6,9,12,15},xticklabels={{0},{3},{6},{9},{12},{15}},xlabel={Window},xlabel style={yshift=-1pt},ylabel={Archive (kB)},ylabel style={yshift=-1pt}]
+\useasboundingbox (0,.95) rectangle (395.8,156.2);
+\node[anchor=base,inner sep=0pt] at (112.5,149.5) {\tikz[baseline=-2.6pt]{\draw plot[only marks,mark=*,mark size=2.2pt,mark options={fill=main,draw=main}] coordinates {(0,0)};}\hspace{3pt}SEEN\hspace{10pt}\tikz[baseline=-2.6pt]{\draw plot[only marks,mark=square*,mark size=2.1pt,mark options={fill=warm,draw=warm!80!black}] coordinates {(0,0)};}\hspace{3pt}LogNexus};
+\node[anchor=base,inner sep=0pt] at (312.5,149.5) {\tikz[baseline=-2.6pt]{\draw plot[only marks,mark=*,mark size=2.2pt,mark options={fill=main,draw=main}] coordinates {(0,0)};}\hspace{3pt}over LogNexus\hspace{10pt}\tikz[baseline=-2.6pt]{\draw plot[only marks,mark=triangle*,mark size=2.8pt,mark options={fill=white,draw=ink,line width=.7pt}] coordinates {(0,0)};}\hspace{3pt}over no event coding};
+\begin{axis}[at={(35pt,39pt)},anchor=south west,width=155pt,height=102.5pt,ymode=log,ymin=.2,ymax=400,minor ytick={},ytick={1,10,100},yticklabels={{1},{10},{100}},xmin=-.7,xmax=15.7,xtick={0,3,6,9,12,15},xticklabels={{0},{3},{6},{9},{12},{15}},xlabel={Window},xlabel style={yshift=-1pt},ylabel={Archive (kB)},ylabel style={yshift=-1pt}]
 \draw[line] (axis cs:0,116.084)--(axis cs:0,233.796);
 \draw[line] (axis cs:1,9.576)--(axis cs:1,24.436);
 \draw[line] (axis cs:2,2.516)--(axis cs:2,10.928);
@@ -26,7 +26,7 @@
 \addplot[only marks,mark=*,mark size=2.2pt,mark options={fill=main,draw=main}] coordinates {(0,116.084) (1,9.576) (2,2.516) (3,89.336) (4,5.892) (5,18.896) (6,12.548) (7,18.212) (8,0.487) (9,0.295) (10,0.679) (11,11.424) (12,3.396) (13,23.964) (14,110.24) (15,140.684)};
 \end{axis}
 \node[anchor=base,inner sep=0pt] at (112.5,3) {(a)};
-\begin{axis}[at={(235pt,39pt)},anchor=south west,width=155pt,height=104pt,ymin=-3,ymax=82,ytick={0,20,40,60,80},yticklabels={{0},{20},{40},{60},{80}},xmin=-.7,xmax=15.7,xtick={0,3,6,9,12,15},xticklabels={{0},{3},{6},{9},{12},{15}},xlabel={Window},xlabel style={yshift=-1pt},ylabel={Saving (\%)},ylabel style={yshift=-1pt}]
+\begin{axis}[at={(235pt,39pt)},anchor=south west,width=155pt,height=102.5pt,ymin=-3,ymax=82,ytick={0,20,40,60,80},yticklabels={{0},{20},{40},{60},{80}},xmin=-.7,xmax=15.7,xtick={0,3,6,9,12,15},xticklabels={{0},{3},{6},{9},{12},{15}},xlabel={Window},xlabel style={yshift=-1pt},ylabel={Saving (\%)},ylabel style={yshift=-1pt}]
 \draw[line,densely dashed] (axis cs:-.7,0)--(axis cs:15.7,0);
 \addplot[only marks,mark=*,mark size=2.2pt,mark options={fill=main,draw=main}] coordinates {(0,50.3482) (1,60.8119) (2,76.9766) (3,47.0143) (4,51.4342) (5,51.0872) (6,53.367) (7,47.2483) (8,57.872) (9,68.4829) (10,51.5) (11,60.1618) (12,59.2023) (13,43.6088) (14,38.8724) (15,46.2932)};
 \addplot[only marks,mark=triangle*,mark size=2.8pt,mark options={fill=white,draw=ink,line width=.7pt}] coordinates {(0,5.92259) (1,3.66197) (2,3.82263) (3,3.59979) (4,1.66889) (5,4.66196) (6,6.41408) (7,10.0553) (8,0) (9,0) (10,0) (11,9.36211) (12,2.86041) (13,6.33208) (14,14.5373) (15,13.2908)};

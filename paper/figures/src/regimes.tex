@@ -2,9 +2,9 @@
 \input{figstyle}
 \begin{document}
 \begin{tikzpicture}[x=1pt,y=1pt]
-\useasboundingbox (0,0) rectangle (395.8,168);
-\node[anchor=base,inner sep=0pt] at (212,158) {\tikz[baseline=-2.6pt]{\draw plot[only marks,mark=*,mark size=2.2pt,mark options={fill=main,draw=main}] coordinates {(0,0)};}\hspace{3pt}1 layout\hspace{10pt}\tikz[baseline=-2.6pt]{\draw plot[only marks,mark=square*,mark size=2.1pt,mark options={fill=warm,draw=warm!80!black}] coordinates {(0,0)};}\hspace{3pt}16 layouts\hspace{10pt}\tikz[baseline=-2.6pt]{\draw plot[only marks,mark=triangle*,mark size=2.8pt,mark options={fill=white,draw=ink,line width=.7pt}] coordinates {(0,0)};}\hspace{3pt}256 layouts};
-\begin{axis}[at={(35pt,39pt)},anchor=south west,width=155pt,height=111pt,ymin=-15,ymax=32,ytick={-10,0,10,20,30},yticklabels={{−10},{0},{10},{20},{30}},xmin=-.5,xmax=4.5,xtick={0,1,2,3,4},xticklabels={new,hold,anchor,mixed,alias},xlabel={Source of the value},xlabel style={yshift=-1pt},ylabel={List saving (\%)},ylabel style={yshift=-1pt}]
+\useasboundingbox (0,.95) rectangle (395.8,173.7);
+\node[anchor=base,inner sep=0pt] at (212,167) {\tikz[baseline=-2.6pt]{\draw plot[only marks,mark=*,mark size=2.2pt,mark options={fill=main,draw=main}] coordinates {(0,0)};}\hspace{3pt}1 layout\hspace{10pt}\tikz[baseline=-2.6pt]{\draw plot[only marks,mark=square*,mark size=2.1pt,mark options={fill=warm,draw=warm!80!black}] coordinates {(0,0)};}\hspace{3pt}16 layouts\hspace{10pt}\tikz[baseline=-2.6pt]{\draw plot[only marks,mark=triangle*,mark size=2.8pt,mark options={fill=white,draw=ink,line width=.7pt}] coordinates {(0,0)};}\hspace{3pt}256 layouts};
+\begin{axis}[at={(35pt,39pt)},anchor=south west,width=155pt,height=120pt,ymin=-15,ymax=32,ytick={-10,0,10,20,30},yticklabels={{−10},{0},{10},{20},{30}},xmin=-.5,xmax=4.5,xtick={0,1,2,3,4},xticklabels={new,hold,anchor,mixed,alias},xlabel={Source of the value},xlabel style={yshift=-1pt},ylabel={List saving (\%)},ylabel style={yshift=-1pt}]
 \draw[line,densely dashed] (axis cs:-.5,0)--(axis cs:4.5,0);
 \draw[line,line width=.8pt] (axis cs:-0.24,0)--(axis cs:-0.24,0);
 \draw[line,line width=.8pt] (axis cs:0.76,0.81376)--(axis cs:0.76,0.8161);
@@ -26,7 +26,7 @@
 \addplot[only marks,mark=triangle*,mark size=2.8pt,mark options={fill=white,draw=ink,line width=.7pt}] coordinates {(0.24,0) (1.24,0.683189) (2.24,0.458589) (3.24,22.1225) (4.24,18.7431)};
 \end{axis}
 \node[anchor=base,inner sep=0pt] at (112.5,3) {(a)};
-\begin{axis}[at={(235pt,39pt)},anchor=south west,width=155pt,height=111pt,ymin=-2.1,ymax=1.1,ytick={-2,-1,0,1},yticklabels={{−2},{−1},{0},{1}},xmin=-.5,xmax=4.5,xtick={0,1,2,3,4},xticklabels={new,hold,anchor,mixed,alias},xlabel={Source of the value},xlabel style={yshift=-1pt},ylabel={Order saving (\%)},ylabel style={yshift=-1pt}]
+\begin{axis}[at={(235pt,39pt)},anchor=south west,width=155pt,height=120pt,ymin=-2.1,ymax=1.1,ytick={-2,-1,0,1},yticklabels={{−2},{−1},{0},{1}},xmin=-.5,xmax=4.5,xtick={0,1,2,3,4},xticklabels={new,hold,anchor,mixed,alias},xlabel={Source of the value},xlabel style={yshift=-1pt},ylabel={Order saving (\%)},ylabel style={yshift=-1pt}]
 \draw[line,densely dashed] (axis cs:-.5,0)--(axis cs:4.5,0);
 \draw[line,line width=.8pt] (axis cs:-0.24,0)--(axis cs:-0.24,0);
 \draw[line,line width=.8pt] (axis cs:0.76,0)--(axis cs:0.76,0);

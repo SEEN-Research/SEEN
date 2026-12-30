@@ -76,7 +76,7 @@ def ticks(axis, values, fmt='{:g}'):
 
 
 # Plot heights in points. They set the row pitch and let each figure fill its page.
-HEIGHT = dict(system=208, accounting=232, regimes=111, liberty=104)
+HEIGHT = dict(system=210.5, accounting=234.5, regimes=120, liberty=102.5)
 
 
 FULL = 'mark=*,mark size=2.2pt,mark options={fill=main,draw=main}'
@@ -88,7 +88,7 @@ def system():
     spec = [('Relative compression ratio', 'xmin=.65,xmax=1.65,' + ticks('x', [.75, 1, 1.25, 1.5])),
             ('Relative encoding speed', 'xmode=log,xmin=.85,xmax=9,minor xtick={},' + ticks('x', [1, 2, 4, 8])),
             ('Relative decoding speed', 'xmode=log,xmin=.85,xmax=80,minor xtick={},' + ticks('x', [1, 4, 16, 64]))]
-    t = HEAD + '\\useasboundingbox (0,0) rectangle (395.8,' + str(h + 56) + ');\n'
+    t = HEAD + '\\useasboundingbox (0,.95) rectangle (395.8,' + f'{h + 52.2:g}' + ');\n'
     t += legend(226, h + 45.5, [('mark', FULL, 'complete files'), ('mark', PAIR, 'paired runs, median'), ('line', 'warm!85!black,line width=.9pt', 'range over three windows')])
     for j, (label, ax) in enumerate(spec):
         t += (f'\\begin{{axis}}[at={{({xs[j]}pt,39pt)}},anchor=south west,width={w}pt,height={h}pt,{ax},minor tick num=0,'
@@ -112,7 +112,7 @@ def accounting():
     c = {r['dataset']: r for r in read('census')}
     rt = {r['dataset']: r for r in read('primary_routes')}
     w, h, xs = 90, HEIGHT['accounting'], (66, 181, 296)
-    t = HEAD + '\\useasboundingbox (0,0) rectangle (395.8,' + str(h + 71) + ');\n'
+    t = HEAD + '\\useasboundingbox (0,.95) rectangle (395.8,' + f'{h + 67.2:g}' + ');\n'
     t += legend(226, h + 60.5, [('fill', s, n) for _, s, n in FILLS])
     t += legend(226, h + 46.5, [('mark', s, n) for _, s, n, _ in RULES])
     t += (f'\\begin{{axis}}[at={{({xs[0]}pt,39pt)}},anchor=south west,width={w}pt,height={h}pt,xmin=0,xmax=100,{ticks("x", [0, 25, 50, 75, 100])},'
@@ -143,7 +143,7 @@ def regimes():
              (16, 'mark=square*,mark size=2.1pt,mark options={fill=warm,draw=warm!80!black}', '16 layouts'),
              (256, 'mark=triangle*,mark size=2.8pt,mark options={fill=white,draw=ink,line width=.7pt}', '256 layouts')]
     w, h, xs = 155, HEIGHT['regimes'], (35, 235)
-    t = HEAD + '\\useasboundingbox (0,0) rectangle (395.8,' + str(h + 57) + ');\n'
+    t = HEAD + '\\useasboundingbox (0,.95) rectangle (395.8,' + f'{h + 53.7:g}' + ');\n'
     t += legend(212, h + 47, [('mark', s, n) for _, s, n in marks])
     for j, (base, label, ax) in enumerate([('nooffer', 'List saving (\\%)', 'ymin=-15,ymax=32,' + ticks('y', [-10, 0, 10, 20, 30])),
                                            ('natural', 'Order saving (\\%)', 'ymin=-2.1,ymax=1.1,' + ticks('y', [-2, -1, 0, 1]))]):
@@ -167,7 +167,7 @@ def liberty():
     ctl = {r['dataset']: int(r['archive']) for r in read('transfer_controls') if r['mode'] == 'minimal'}
     win = sorted(ctl)
     w, h, xs = 155, HEIGHT['liberty'], (35, 235)
-    t = HEAD + '\\useasboundingbox (0,0) rectangle (395.8,' + str(h + 57) + ');\n'
+    t = HEAD + '\\useasboundingbox (0,.95) rectangle (395.8,' + f'{h + 53.7:g}' + ');\n'
     A = 'mark=square*,mark size=2.1pt,mark options={fill=warm,draw=warm!80!black}'
     B = 'mark=*,mark size=2.2pt,mark options={fill=main,draw=main}'
     C = 'mark=triangle*,mark size=2.8pt,mark options={fill=white,draw=ink,line width=.7pt}'
